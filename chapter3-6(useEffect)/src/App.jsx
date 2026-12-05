@@ -1,7 +1,9 @@
+import PureInput from "./components/PureInput";
+
 function App() {
   return (
     <>
-      
+      <PureInput />
     </>
   )
 }

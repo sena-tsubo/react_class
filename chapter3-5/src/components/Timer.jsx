@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
 const Timer = () => {
     const [seconds, setSeconds] = useState(0)
@@ -25,16 +25,6 @@ const Timer = () => {
             timerIdRef.current = null
         }
     }
-
-    // コンポーネントを画面から削除するときもタイマーを停止する
-    useEffect(() => {
-        return () => {
-            if (timerIdRef.current !== null) {
-                clearInterval(timerIdRef.current)
-                timerIdRef.current = null
-            }
-        }
-    }, [])
 
     return (
         <div>
