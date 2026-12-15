@@ -1,0 +1,89 @@
+■P265
+
+app/page.js
+────────────────
+const Home = () => {
+  return <h1>TOPページ</h1>;
+};
+
+export default Home;
+────────────────
+
+
+■P266
+
+app/foo/page.js
+────────────────
+const Foo = () => {
+  return <h1>Fooページ</h1>;
+};
+
+export default Foo;
+────────────────
+
+────────────────
+http://localhost:3000/foo
+────────────────
+
+
+■P267
+
+app/foo/bar/page.js
+────────────────
+const Bar = () => {
+  return <h1>Barページ</h1>;
+};
+
+export default Bar;
+────────────────
+
+────────────────
+http://localhost:3000/foo/bar
+────────────────
+
+■P268
+
+app/item/[id]/page.js
+────────────────
+const Item = async ({ params }) => {
+  const { id } = await params;
+  return <h1>Item{id}ページ</h1>;
+};
+
+export default Item;
+────────────────
+
+────────────────
+http://localhost:3000/item/1
+────────────────
+
+
+■P269
+
+────────────────
+http://localhost:3000/item/999
+────────────────
+
+────────────────
+npm run build
+────────────────
+npm start
+────────────────
+
+
+■P271
+
+────────────────
+<body class="__variable_1e4310 __variable_c3aa02">
+  <h1>TOPページ</h1>
+  (中略)
+</body>
+────────────────
+
+────────────────
+<body class="__variable_1e4310 __variable_c3aa02">
+  <h1>Item<!-- -->999<!-- -->ページ</h1>
+  (中略)
+</body>
+────────────────
+

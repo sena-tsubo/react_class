@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const ReActive = ({ value: count, onIncrement }) => {
+const ReActive = ({ value, onIncrement }) => {
   const [otherValue, setOtherValue] = useState(0);
 
   useEffect(() => {
@@ -12,19 +12,19 @@ const ReActive = ({ value: count, onIncrement }) => {
   }, []);
 
   useEffect(() => {
-    console.log("[countに依存] 初回とcountが変わった後に実行:", count);
-  }, [count]);
+    console.log("[valueに依存] 初回とvalueが変わった後に実行:", value);
+  }, [value]);
 
   return (
     <div>
       <h2>useEffectとリアクティブな値</h2>
       <p>
-        count（親から届くprops）: {count}{" "}
+        親から届くvalue: {value}{" "}
         <button onClick={onIncrement}>countを+1</button>
       </p>
       <p>
         別のstate: {otherValue}{" "}
-        <button onClick={() => setOtherValue((value) => value + 1)}>
+        <button onClick={() => setOtherValue((previousValue) => previousValue + 1)}>
           別のstateを+1
         </button>
       </p>

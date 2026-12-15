@@ -1,0 +1,44 @@
+■P016
+
+────────────────
+function App() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setMessage("ボタンがクリックされました!")}>
+        開く
+      </button>
+      {isOpen && <p>開いた</p>}
+    </div>
+  );
+}
+────────────────
+
+■P017
+
+────────────────
+<div>
+  <h1>Reactの特徴</h1>
+  <ul>
+    <li>コンポーネントベース</li>
+    <li>宣言UI</li>
+    <li>仮想DOM</li>
+  </ul>
+</div>
+────────────────
+
+
+■P019
+
+────────────────
+<div>
+  <h1>Reactの特徴</h1>
+  <ol>
+    <li>コンポーネントベース</li>
+    <li>宣言UI</li>
+    <li>Virtual DOM</li>
+  </ol>
+</div>
+────────────────
+
