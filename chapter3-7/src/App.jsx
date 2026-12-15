@@ -1,6 +1,6 @@
 import "./App.css";
 import Parent from "./components/ChildBad";
-import ParentFn from "./components/ChildFn"
+import ParentFn from "./components/ChildFnGood"
 function App() {
   return ( 
   <>
