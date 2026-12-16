@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState, useMemo } from "react";
 
 const items = [
   { id: 1, category: "果物", name: "りんご" },
@@ -21,19 +21,10 @@ const items = [
   { id: 18, category: "野菜", name: "じゃがいも" },
   { id: 19, category: "果物", name: "桃" },
   { id: 20, category: "野菜", name: "なす" },
-  { id: 21, category: "果物", name: "さくらんぼ" },
-  { id: 22, category: "野菜", name: "ピーマン" },
-  { id: 23, category: "果物", name: "柿" },
-  { id: 24, category: "野菜", name: "ブロッコリー" },
-  { id: 25, category: "果物", name: "梨" },
-  { id: 26, category: "野菜", name: "かぼちゃ" },
-  { id: 27, category: "果物", name: "キウイ" },
-  { id: 28, category: "野菜", name: "玉ねぎ" },
-  { id: 29, category: "果物", name: "ブルーベリー" },
-  { id: 30, category: "野菜", name: "さつまいも" },
+  //大量のデータ
 ];
 
-const FruitList = ({ items }) => {
+const FruitList = React.memo(({ items }) => {
   return (
     <ul>
       {items.map((item) => (
@@ -41,16 +32,15 @@ const FruitList = ({ items }) => {
       ))}
     </ul>
   );
-};
+});
 
-const useMemoApp = () => {
+const UseMemoApp = () => {
   const [text, setText] = useState("");
   const [category, setCategory] = useState("果物");
 
-  const filteredItems = items.filter((item) => {
-    console.log(`チェック中: ${item.id}番 ${item.name}`);
-    return item.category === category;
-  });
+  const filteredItems = useMemo(() => {
+    return items.filter((item) => item.category === category);
+  }, [category]);
 
   return (
     <div>
@@ -66,4 +56,4 @@ const useMemoApp = () => {
   );
 };
 
-export default useMemoApp;
+export default UseMemoApp;
