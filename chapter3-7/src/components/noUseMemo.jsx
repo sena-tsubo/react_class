@@ -34,6 +34,7 @@ const items = [
 ];
 
 const FruitList = ({ items }) => {
+  console.log("② FruitList が再描画されました");
   return (
     <ul>
       {items.map((item) => (
