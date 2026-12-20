@@ -1,4 +1,4 @@
-
+//P159のプログラムのコードになります。
 import {useState} from "react";
 import "./Accordion.css";
 const AccordionItem = ({title , children}) => {
