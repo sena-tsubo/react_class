@@ -1,7 +1,7 @@
-import Accordion from './components/Accordion'
+import SingleOpenAccordion from './components/SingleAccordion'
 
 function App() {
-  return <Accordion />
+  return <SingleOpenAccordion />
 }
 
 export default App
