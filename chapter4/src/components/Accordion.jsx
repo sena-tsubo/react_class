@@ -1,5 +1,6 @@
 
 import {useState} from "react";
+import "./Accordion.css";
 const AccordionItem = ({title , children}) => {
     //アコーディアオンの開閉状態を定義
     const [isOpen , setIsOpen] = useState(false);
@@ -10,7 +11,7 @@ const AccordionItem = ({title , children}) => {
 
     return (
         <div>
-            <button onClick={handleOpenToggle}>{title}</button>
+            <button onClick={handleOpenToggle} aria-expanded={isOpen}>{title}</button>
             {isOpen && <div>{children}</div>}
         </div>
     )
@@ -18,7 +19,7 @@ const AccordionItem = ({title , children}) => {
 
 const Accordion = () => {
     return (
-        <div>
+        <div className="accordion">
             <AccordionItem title="アコーディオン1">
                 アコーディオン１のコンテンツ
             </AccordionItem>
